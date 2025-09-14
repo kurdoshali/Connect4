@@ -1,0 +1,73 @@
+<diagram program="umletino" version="15.1"><zoom_level>10</zoom_level><help_text>Space for diagram notes</help_text><element><id>UMLClass</id><coordinates><x>760</x><y>310</y><w>210</w><h>230</h></coordinates><panel_attributes>Connect4ClientNetworking
+--
+- socket : Socket
+- in: BufferedReader 
+- out : PrintWriter
+- clientList : String
+- 
+--
+- isValidPort() : boolean
+- isValidHostAddress() : boolean
++ sendMessage() : void
++ isConnected() : boolean
++ disconnect() : void
++ getPlayerList() : String
++ getNewMessage() : String
+
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1110</x><y>290</y><w>210</w><h>270</h></coordinates><panel_attributes>Connect4ClientGUI
+--
+- guiUpdateTime : int 
+- client : GWackClientNetworking 
+- gameDisplayArea : JTextArea 
+- connectButton : JButton 
+- sendButton : JButton 
+- clearButton : JButton 
+- nameField : JTextField 
+- ipField : JTextField 
+- portField : JTextField 
+--
++ incomingUpdate() : void
++ updatePlayerList() : void
++ sendMove() : void
++ main() : void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1120</x><y>690</y><w>210</w><h>190</h></coordinates><panel_attributes>Connect4Server
+--
+- serverSocket : ServerSocket
+- clients : List&lt;GameConnectedClient&gt;
+--
++ serve() : void
++ addClient(0 : void (synch)
++ enqueueMessage : void (synch)
++ dequeueAll : boolean (synch)
++ getClientList : String (synch)
++ gameLogic() : String
++ gameStateStore() : void 
++ main() : void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>460</x><y>560</y><w>210</w><h>70</h></coordinates><panel_attributes>ReadingThread
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>170</x><y>560</y><w>210</w><h>70</h></coordinates><panel_attributes>Thread {abstract}
+--
+- run() : void {abstract}</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>460</x><y>430</y><w>210</w><h>70</h></coordinates><panel_attributes>InvalidHostnameException
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>460</x><y>320</y><w>210</w><h>70</h></coordinates><panel_attributes>InvalidPortException
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>460</x><y>210</y><w>210</w><h>70</h></coordinates><panel_attributes>ServerDiscException
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>170</x><y>320</y><w>210</w><h>70</h></coordinates><panel_attributes>Throwable {abstract}
+--</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1110</x><y>140</y><w>210</w><h>70</h></coordinates><panel_attributes>ConnectActionListener
+--
++ actionPerformed() : void</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>1100</x><y>10</y><w>230</w><h>70</h></coordinates><panel_attributes>ActionListener {abstract}
+--
++ actionPerformed() : void {abstract}</panel_attributes><additional_attributes></additional_attributes></element><element><id>UMLClass</id><coordinates><x>760</x><y>690</y><w>210</w><h>190</h></coordinates><panel_attributes>GameConnectedClient
+--
+- logout :boolean 
+- socket : Socket 
+- in : BufferedReader 
+- out : PrintWriter 
+- clientName : String 
+--
++ run() : void
++ sendMessage() : void
++ isValid() : boolean
++ getClientName() : String
++ disconnect() : void
+</panel_attributes><additional_attributes></additional_attributes></element><element><id>Relation</id><coordinates><x>960</x><y>780</y><w>180</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;160;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1210</x><y>200</y><w>30</w><h>110</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;10;90</additional_attributes></element><element><id>Relation</id><coordinates><x>1210</x><y>70</y><w>30</w><h>90</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;10;70</additional_attributes></element><element><id>Relation</id><coordinates><x>660</x><y>230</y><w>120</w><h>130</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;100;110</additional_attributes></element><element><id>Relation</id><coordinates><x>660</x><y>340</y><w>110</w><h>50</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;90;30</additional_attributes></element><element><id>Relation</id><coordinates><x>660</x><y>420</y><w>120</w><h>70</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;50;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>370</x><y>340</y><w>110</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;90;10</additional_attributes></element><element><id>Relation</id><coordinates><x>370</x><y>240</y><w>110</w><h>100</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;80;90;10</additional_attributes></element><element><id>Relation</id><coordinates><x>370</x><y>380</y><w>110</w><h>110</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;90;90</additional_attributes></element><element><id>Relation</id><coordinates><x>660</x><y>530</y><w>120</w><h>80</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;60;100;10</additional_attributes></element><element><id>Relation</id><coordinates><x>370</x><y>580</y><w>110</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;-</panel_attributes><additional_attributes>10;10;90;10</additional_attributes></element><element><id>Relation</id><coordinates><x>960</x><y>380</y><w>170</w><h>30</h></coordinates><panel_attributes>lt=&lt;&lt;.</panel_attributes><additional_attributes>10;10;150;10</additional_attributes></element><element><id>Relation</id><coordinates><x>1210</x><y>550</y><w>110</w><h>160</h></coordinates><panel_attributes>lt=&lt;.&gt;
+Many Clients
+
+to
+
+One Server</panel_attributes><additional_attributes>10;10;20;140</additional_attributes></element></diagram>
